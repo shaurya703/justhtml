@@ -1133,11 +1133,11 @@ class SelectorMatcher:
             if ancestor_key in visited:
                 break
             visited.add(ancestor_key)
-            if ancestor_key in cached:
-                found = cached[ancestor_key]
-                break
             if self._matches_compound(ancestor, compound, depth=depth):
                 found = ancestor
+                break
+            if ancestor_key in cached:
+                found = cached[ancestor_key]
                 break
             path.append(ancestor)
             ancestor = ancestor.parent

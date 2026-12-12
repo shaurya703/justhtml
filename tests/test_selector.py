@@ -441,6 +441,16 @@ class TestDescendantCombinator(SelectorTestCase):
         result = query(self.get_simple_doc(), "span div")
         assert len(result) == 0
 
+    def test_descendant_same_compound_as_ancestor(self):
+        doc = JustHTML('<div><div id="inner"><div id="innermost"></div></div></div>', fragment=True).root
+        result = query(doc, "div div")
+        assert [node.attrs["id"] for node in result] == ["inner", "innermost"]
+
+    def test_descendant_universal(self):
+        doc = JustHTML("<div><p>a</p><span><b>b</b></span></div>", fragment=True).root
+        result = query(doc, "div *")
+        assert [node.name for node in result] == ["p", "span", "b"]
+
 
 class TestChildCombinator(SelectorTestCase):
     """Test child combinator (>)."""
@@ -2341,7 +2351,7 @@ class TestSelectorSecurity(SelectorTestCase):
     def test_descendant_selector_does_not_rescan_ancestor_chains(self):
         doc = JustHTML("<div>" * 2_000 + "x" + "</div>" * 2_000).root
 
-        assert self.assert_query_within_budget(doc, "em div", max_match_steps=10_000) == []
+        assert self.assert_query_within_budget(doc, "em div", max_match_steps=12_000) == []
 
     def test_compound_class_selector_does_not_retokenize_class_attributes(self):
         class_attr = " ".join(f"c{i}" for i in range(300))

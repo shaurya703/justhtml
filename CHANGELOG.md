@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Match descendant selectors such as `div div` and `div *` when an ancestor was already evaluated as a candidate in the same query.
+
 ## [3.19.0] - 2026-12-11
 
 ### Security
